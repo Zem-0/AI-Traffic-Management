@@ -1,0 +1,42 @@
+detection:
+  model: yolov8n.pt
+  confidence: 0.4
+  vehicle_classes: [2, 3, 5, 7]  # COCO: car, motorcycle, bus, truck
+
+lstm:
+  window_size: 10
+  hidden_size: 64
+  num_layers: 2
+  dropout: 0.2
+  prediction_steps: 5
+  model_path: models/traffic_lstm.pth
+
+controller:
+  min_green: 10
+  max_green: 90
+  yellow_time: 3
+  clearance_time: 2
+  base_green: 20
+  prediction_weight: 0.4
+  emergency_threshold: 20
+
+simulation:
+  fps: 30
+  width: 900
+  height: 700
+  vehicle_speed: 3
+  spawn_interval: 60  # frames between spawns per lane
+
+lanes:
+  - id: N
+    name: North
+  - id: S
+    name: South
+  - id: E
+    name: East
+  - id: W
+    name: West
+
+logging:
+  metrics_csv: data/metrics_log.csv
+  log_interval: 30  # seconds

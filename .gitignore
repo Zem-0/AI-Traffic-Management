@@ -1,0 +1,24 @@
+venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# large generated files — regenerate with the quickstart steps
+data/synthetic_traffic.csv
+data/metrics_log.csv
+data/rois.json
+
+# model weights — regenerate with train.py
+models/traffic_lstm.pth
+
+# keep the training curve and result charts in the repo
+!models/training_curve.png
+!results/
+
+# misc
+.env
+*.egg-info/
+dist/
+build/
+.DS_Store
+Thumbs.db
